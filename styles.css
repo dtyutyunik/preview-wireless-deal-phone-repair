@@ -6,6 +6,7 @@
 /* Hallmark · dismissed 23 · the vermilion band is the one declared drenched band, the quote call, once on the page */
 /* Hallmark · answered F4 · the paper-filled button lives only on the vermilion band, where an ink fill would vanish into the red */
 /* Hallmark · dismissed 58 · the visible h1 is five words; the rest is a visually hidden business name for screen readers */
+/* Hallmark · v2 creative pass 2026-12-20 · signature 2: scroll-driven exploded phone, printed as a line diagram in ink with vermilion for the lit part · micro: odometer on 4.7 and 545, checkmark draw on the placeholder booking button */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -167,4 +168,77 @@ h3 { font-family: var(--font-display-2); text-transform: uppercase; letter-spaci
   .dock { position: fixed; inset: auto 0 0 0; z-index: var(--z-sticky); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-xs); padding: var(--space-xs) var(--space-xs) calc(var(--space-xs) + env(safe-area-inset-bottom)); background: var(--color-paper); border-top: var(--rule-bar) solid var(--color-ink); }
   .dock .btn { padding: 0 var(--space-md); }
   body { padding-bottom: 76px; }
+}
+
+/* ---------- signature: exploded phone (illustration) ---------- */
+.xp { position: relative; padding-block: var(--section-gap-s) 0; }
+.xp__stage { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); grid-template-areas: "head head" "fig key"; gap: var(--space-lg) var(--space-2xl); align-items: center; }
+.xp__head { grid-area: head; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-sm) var(--space-lg); }
+.xp__lead { font-weight: 600; }
+.xp__fig { grid-area: fig; margin: 0; min-width: 0; }
+.xp-svg { display: block; width: 100%; height: auto; max-height: 80vh; overflow: visible; }
+.xp__cap { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
+.xp-svg * { vector-effect: non-scaling-stroke; }
+.xp-svg .edge > * { fill: var(--color-paper-3); stroke: var(--color-ink); stroke-width: 1.5; }
+.xp-svg .face { fill: var(--color-paper); stroke: var(--color-ink); stroke-width: 2; }
+.xp-svg .cut { fill: var(--color-paper-2); stroke: var(--color-ink); stroke-width: 1.5; }
+.xp-svg .chip, .xp-svg .port { fill: var(--color-ink); }
+.xp-svg .lens { fill: var(--color-ink-2); stroke: var(--color-ink); stroke-width: 2; }
+.xp-svg .panel { fill: var(--color-ink); stroke: var(--color-ink); stroke-width: 2; }
+.xp-svg .glass { fill: color-mix(in oklab, var(--color-paper) 55%, transparent); stroke: var(--color-ink); stroke-width: 2; }
+.xp-svg .sil--glass { fill: color-mix(in oklab, var(--color-paper-3) 60%, transparent); }
+.xp-svg .mark, .xp-svg .shine { fill: none; stroke: var(--color-ink); stroke-width: 1.5; stroke-linecap: round; }
+.xp-svg .mark--light, .xp-svg .shine { stroke: var(--color-paper-3); }
+.xp-svg .shine { stroke: var(--color-ink-2); opacity: 0.45; }
+.xp-lead { stroke: var(--color-ink); stroke-width: 1; }
+.xp-dot { fill: var(--color-ink); }
+.xp-no { fill: var(--color-paper); stroke: var(--color-ink); stroke-width: 2; }
+.xp-no__t { fill: var(--color-ink); font: 400 26px/1 var(--font-display-2); text-anchor: middle; dominant-baseline: central; }
+.xp-name { fill: var(--color-ink); font: 600 24px/1 var(--font-body); dominant-baseline: central; text-transform: uppercase; }
+.xp-layer, .xp-label { transition: opacity var(--dur-short) var(--ease-out); }
+.xp-layer .face, .xp-layer .edge > *, .xp-no { transition: fill var(--dur-short) var(--ease-out), stroke var(--dur-short) var(--ease-out); }
+.xp-svg.is-lit .xp-layer:not(.is-lit), .xp-svg.is-lit .xp-label:not(.is-lit) { opacity: 0.35; }
+.xp-layer.is-lit .face, .xp-layer.is-lit .edge > * { stroke: var(--color-accent); }
+.xp-layer.is-lit .face { fill: color-mix(in oklab, var(--color-accent) 16%, var(--color-paper)); }
+.xp-label.is-lit .xp-no { fill: var(--color-accent); stroke: var(--color-accent); }
+.xp-label.is-lit .xp-no__t { fill: var(--color-accent-ink); }
+.xp-label.is-lit .xp-lead { stroke: var(--color-accent); stroke-width: 2; }
+
+.xp__key { grid-area: key; margin: 0; padding: 0; list-style: none; border-top: var(--rule-bar) solid var(--color-ink); }
+.xp__key li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: var(--space-sm); padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-rule); font-weight: 600; }
+.xp__n { font-family: var(--font-display-2); color: var(--color-accent); min-width: 1.5ch; }
+.xp__key a { font-weight: 500; font-size: var(--text-sm); }
+.xp__key a:hover { text-decoration-color: var(--color-accent); }
+.xp__key a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.xp__key li.is-lit { color: var(--color-accent); }
+.lots li:target { background: var(--color-paper-2); box-shadow: inset 0 var(--rule-bar) 0 var(--color-accent); }
+
+/* the scroll scrub: JS adds .is-scrub on wide screens when motion is allowed */
+.xp.is-scrub { height: 280vh; padding-top: 0; }
+.xp.is-scrub .xp__stage { position: sticky; top: 0; min-height: 100vh; align-content: center; padding-block: var(--space-lg); }
+@media (max-width: 60rem) {
+  .xp__stage { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "fig" "key"; }
+  .xp-name { display: none; }
+  .xp-svg { max-height: none; }
+}
+
+/* ---------- micro: odometer ---------- */
+.odo { display: inline-flex; height: 1.15em; line-height: 1.15em; overflow: hidden; vertical-align: baseline; }
+.odo__c { display: block; height: 1.15em; }
+.odo__s { display: flex; flex-direction: column; transition: transform 1600ms var(--ease-out); }
+.odo__s > span { display: block; height: 1.15em; text-align: center; }
+
+/* ---------- micro: checkmark draw ---------- */
+.btn--check { gap: var(--space-xs); }
+.check { width: 0; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity var(--dur-short) var(--ease-out); }
+.btn--check.is-done .check { width: 22px; opacity: 1; }
+.check__ring { stroke-dasharray: 63; stroke-dashoffset: 63; }
+.check__tick { stroke-dasharray: 16; stroke-dashoffset: 16; }
+.btn--check.is-done .check__ring { transition: stroke-dashoffset 520ms var(--ease-out); stroke-dashoffset: 0; }
+.btn--check.is-done .check__tick { transition: stroke-dashoffset 320ms var(--ease-out) 420ms; stroke-dashoffset: 0; }
+.check__say { flex-basis: 100%; min-height: 1.4em; font-size: var(--text-sm); font-weight: 600; }
+.check__say:empty { min-height: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .odo__s, .xp-layer, .xp-label, .check, .btn--check.is-done .check__ring, .btn--check.is-done .check__tick { transition: none; }
 }

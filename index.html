@@ -49,6 +49,7 @@
   <nav aria-label="Sections">
     <ul>
       <li><a href="#prices">Prices</a></li>
+      <li><a href="#inside">Inside</a></li>
       <li><a href="#fix">What we fix</a></li>
       <li><a href="#hours">Hours</a></li>
       <li><a href="#visit">Visit</a></li>
@@ -69,7 +70,7 @@
     <div class="hero__side">
       <p class="hero__name">Wireless Deal Phone Repair</p>
       <p class="lead">A phone repair shop in Sheepshead Bay, Brooklyn. Open every day, 10am to 7pm.</p>
-      <p class="hero__rating"><span class="figure">4.7</span> stars from <a href="https://www.google.com/maps/place/Wireless+Deal+Phone+Repair/data=!4m7!3m6!1s0x89c245cdb0598baf:0xac61d29f3409a535!8m2!3d40.5889568!4d-73.9602829!16s%2Fg%2F11h91dxygr!19sChIJr4tZsM1FwokRNaUJNJ_SYaw?hl=en" rel="noopener">545 Google reviews</a></p>
+      <p class="hero__rating"><span class="figure" data-odo>4.7</span> stars from <a href="https://www.google.com/maps/place/Wireless+Deal+Phone+Repair/data=!4m7!3m6!1s0x89c245cdb0598baf:0xac61d29f3409a535!8m2!3d40.5889568!4d-73.9602829!16s%2Fg%2F11h91dxygr!19sChIJr4tZsM1FwokRNaUJNJ_SYaw?hl=en" rel="noopener">545 Google reviews</a></p>
       <div class="actions">
         <a class="btn" href="tel:+17187694040">Call (718) 769-4040</a>
         <a class="btn btn--frame" href="https://www.google.com/maps/place/Wireless+Deal+Phone+Repair/data=!4m7!3m6!1s0x89c245cdb0598baf:0xac61d29f3409a535!8m2!3d40.5889568!4d-73.9602829!16s%2Fg%2F11h91dxygr!19sChIJr4tZsM1FwokRNaUJNJ_SYaw?hl=en" rel="noopener">Directions</a>
@@ -83,7 +84,8 @@
       <h2 id="quote-title">Cracked screen? Text us a photo.</h2>
       <div class="band__actions">
         <a class="btn btn--paper" href="#" aria-describedby="quote-note">Text a photo for a quote</a>
-        <a class="btn btn--frame-paper" href="#" aria-describedby="book-note">Book a repair</a>
+        <a class="btn btn--frame-paper btn--check" href="#" aria-describedby="book-note" data-check>Book a repair<svg class="check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="check__ring" cx="12" cy="12" r="10"/><path class="check__tick" d="M7 12.5l3.2 3.2L17 9"/></svg></a>
+        <p class="check__say" role="status" aria-live="polite"></p>
         <a class="band__call" href="tel:+17187694040">Or call (718) 769-4040</a>
       </div>
       <p class="band__note" id="quote-note">Placeholder: the photo button connects to the shop’s texting number. Owner to confirm which number takes texts.</p>
@@ -112,6 +114,28 @@
     </div>
   </section>
 
+  <section class="xp" id="inside" aria-labelledby="inside-title">
+    <div class="xp__stage container">
+      <div class="xp__head rule-bar">
+        <h2 id="inside-title">Inside your phone</h2>
+        <p class="xp__lead">Seven layers, one counter. Scroll to take it apart.</p>
+      </div>
+      <figure class="xp__fig">
+        <svg class="xp-svg" viewBox="0 0 1000 1000" role="img" aria-labelledby="xp-svg-title" data-cx="470" data-base="760" data-gap="118" data-shift="350" data-m="0.8 0.4 -0.55 0.3"><title id="xp-svg-title">Illustration of a typical phone taken apart into seven layers, front glass on top, back glass at the bottom.</title><g class="xp-layer" data-part="back" data-i="0" data-ax="200" data-ay="300" transform="translate(470 760)"><g transform="translate(0 9)"><g class="edge" transform="matrix(0.8 0.4 -0.55 0.3 0 0)"><rect class="sil" x="0" y="0" width="200" height="400" rx="30"/></g></g><g transform="matrix(0.8 0.4 -0.55 0.3 0 0)"><rect class="face" x="0" y="0" width="200" height="400" rx="30"/><rect class="cut" x="18" y="18" width="74" height="110" rx="20"/><path class="mark" d="M60 250 h80 M60 266 h50"/></g></g><g class="xp-layer" data-part="battery" data-i="1" data-ax="172" data-ay="300" transform="translate(470 642)"><g transform="translate(0 9)"><g class="edge" transform="matrix(0.8 0.4 -0.55 0.3 0 0)"><rect class="sil" x="28" y="118" width="144" height="242" rx="10"/></g></g><g transform="matrix(0.8 0.4 -0.55 0.3 0 0)"><rect class="face" x="28" y="130" width="144" height="230" rx="10"/><rect class="face" x="88" y="118" width="24" height="14" rx="3"/><path class="mark" d="M54 200 h92 M54 220 h92 M54 240 h60"/></g></g><g class="xp-layer" data-part="board" data-i="2" data-ax="186" data-ay="200" transform="translate(470 524)"><g transform="translate(0 9)"><g class="edge" transform="matrix(0.8 0.4 -0.55 0.3 0 0)"><path class="sil" d="M26 14 H174 Q186 14 186 26 V330 Q186 342 174 342 H162 Q150 342 150 330 V134 H26 Q14 134 14 122 V26 Q14 14 26 14 Z"/></g></g><g transform="matrix(0.8 0.4 -0.55 0.3 0 0)"><path class="face" d="M26 14 H174 Q186 14 186 26 V330 Q186 342 174 342 H162 Q150 342 150 330 V134 H26 Q14 134 14 122 V26 Q14 14 26 14 Z"/><rect class="chip" x="104" y="34" width="50" height="44" rx="4"/><rect class="chip" x="36" y="90" width="40" height="26" rx="3"/><rect class="chip" x="156" y="160" width="22" height="50" rx="3"/><rect class="chip" x="156" y="230" width="22" height="30" rx="3"/><path class="mark" d="M36 40 h50 M36 54 h50 M36 68 h30 M162 280 v40"/></g></g><g class="xp-layer" data-part="camera" data-i="3" data-ax="88" data-ay="76" transform="translate(470 406)"><g transform="translate(0 9)"><g class="edge" transform="matrix(0.8 0.4 -0.55 0.3 0 0)"><rect class="sil" x="22" y="22" width="66" height="108" rx="18"/></g></g><g transform="matrix(0.8 0.4 -0.55 0.3 0 0)"><rect class="face" x="22" y="22" width="66" height="108" rx="18"/><circle class="lens" cx="55" cy="54" r="20"/><circle class="lens" cx="55" cy="102" r="16"/><circle class="chip" cx="55" cy="54" r="7"/><circle class="chip" cx="55" cy="102" r="5"/></g></g><g class="xp-layer" data-part="frame" data-i="4" data-ax="200" data-ay="200" transform="translate(470 288)"><g transform="translate(0 9)"><g class="edge" transform="matrix(0.8 0.4 -0.55 0.3 0 0)"><path class="sil" fill-rule="evenodd" d="M30 0 H170 Q200 0 200 30 V370 Q200 400 170 400 H30 Q0 400 0 370 V30 Q0 0 30 0 Z M32 10 Q10 10 10 32 V368 Q10 390 32 390 H168 Q190 390 190 368 V32 Q190 10 168 10 Z"/></g></g><g transform="matrix(0.8 0.4 -0.55 0.3 0 0)"><path class="face" fill-rule="evenodd" d="M30 0 H170 Q200 0 200 30 V370 Q200 400 170 400 H30 Q0 400 0 370 V30 Q0 0 30 0 Z M32 10 Q10 10 10 32 V368 Q10 390 32 390 H168 Q190 390 190 368 V32 Q190 10 168 10 Z"/><rect class="port" x="76" y="392" width="48" height="8" rx="4"/><rect class="chip" x="-5" y="90" width="5" height="44" rx="2"/><rect class="chip" x="200" y="110" width="5" height="64" rx="2"/></g></g><g class="xp-layer" data-part="display" data-i="5" data-ax="194" data-ay="120" transform="translate(470 170)"><g transform="translate(0 9)"><g class="edge" transform="matrix(0.8 0.4 -0.55 0.3 0 0)"><rect class="sil" x="6" y="6" width="188" height="388" rx="26"/></g></g><g transform="matrix(0.8 0.4 -0.55 0.3 0 0)"><rect class="panel" x="6" y="6" width="188" height="388" rx="26"/><path class="mark mark--light" d="M30 360 h140"/></g></g><g class="xp-layer" data-part="glass" data-i="6" data-ax="200" data-ay="60" transform="translate(470 52)"><g transform="translate(0 9)"><g class="edge" transform="matrix(0.8 0.4 -0.55 0.3 0 0)"><rect class="sil sil--glass" x="0" y="0" width="200" height="400" rx="30"/></g></g><g transform="matrix(0.8 0.4 -0.55 0.3 0 0)"><rect class="glass" x="0" y="0" width="200" height="400" rx="30"/><circle class="chip" cx="100" cy="24" r="6"/><path class="shine" d="M40 70 L120 20 M40 120 L170 40"/></g></g><g class="xp-label" data-part="back" data-i="0"><line class="xp-lead" x1="465.0" y1="930.0" x2="726" y2="930"/><circle class="xp-dot" cx="465.0" cy="930.0" r="4"/><circle class="xp-no" cx="746" cy="930" r="20"/><text class="xp-no__t" x="746" y="930">7</text><text class="xp-name" x="776" y="930">Back glass</text></g><g class="xp-label" data-part="battery" data-i="1"><line class="xp-lead" x1="442.6" y1="800.8" x2="726" y2="801"/><circle class="xp-dot" cx="442.6" cy="800.8" r="4"/><circle class="xp-no" cx="746" cy="801" r="20"/><text class="xp-no__t" x="746" y="801">6</text><text class="xp-name" x="776" y="801">Battery</text></g><g class="xp-label" data-part="board" data-i="2"><line class="xp-lead" x1="508.8" y1="658.4" x2="726" y2="658"/><circle class="xp-dot" cx="508.8" cy="658.4" r="4"/><circle class="xp-no" cx="746" cy="658" r="20"/><text class="xp-no__t" x="746" y="658">5</text><text class="xp-name" x="776" y="658">Logic board</text></g><g class="xp-label" data-part="camera" data-i="3"><line class="xp-lead" x1="498.6" y1="464.0" x2="726" y2="492"/><circle class="xp-dot" cx="498.6" cy="464.0" r="4"/><circle class="xp-no" cx="746" cy="492" r="20"/><text class="xp-no__t" x="746" y="492">4</text><text class="xp-name" x="776" y="492">Camera module</text></g><g class="xp-label" data-part="frame" data-i="4"><line class="xp-lead" x1="520.0" y1="428.0" x2="726" y2="428"/><circle class="xp-dot" cx="520.0" cy="428.0" r="4"/><circle class="xp-no" cx="746" cy="428" r="20"/><text class="xp-no__t" x="746" y="428">3</text><text class="xp-name" x="776" y="428">Frame and charging port</text></g><g class="xp-label" data-part="display" data-i="5"><line class="xp-lead" x1="559.2" y1="283.6" x2="726" y2="284"/><circle class="xp-dot" cx="559.2" cy="283.6" r="4"/><circle class="xp-no" cx="746" cy="284" r="20"/><text class="xp-no__t" x="746" y="284">2</text><text class="xp-name" x="776" y="284">Display</text></g><g class="xp-label" data-part="glass" data-i="6"><line class="xp-lead" x1="597.0" y1="150.0" x2="726" y2="150"/><circle class="xp-dot" cx="597.0" cy="150.0" r="4"/><circle class="xp-no" cx="746" cy="150" r="20"/><text class="xp-no__t" x="746" y="150">1</text><text class="xp-name" x="776" y="150">Front glass</text></g></svg>
+        <figcaption class="xp__cap">Illustration of a typical phone. Ask us about your model.</figcaption>
+      </figure>
+      <ol class="xp__key" aria-label="Phone parts and the repairs they match">
+        <li data-part="glass"><span class="xp__n">1</span> Front glass <a href="#fix-screens">Screens</a></li>
+        <li data-part="display"><span class="xp__n">2</span> Display <a href="#fix-screens">Screens</a></li>
+        <li data-part="frame"><span class="xp__n">3</span> Frame and port <a href="#fix-ports">Charging ports</a></li>
+        <li data-part="camera"><span class="xp__n">4</span> Camera module <a href="#fix-cameras">Cameras</a></li>
+        <li data-part="board"><span class="xp__n">5</span> Logic board <a href="#fix-water">Water damage</a></li>
+        <li data-part="battery"><span class="xp__n">6</span> Battery <a href="#fix-batteries">Batteries</a></li>
+        <li data-part="back"><span class="xp__n">7</span> Back glass <a href="#fix-back">Back glass</a></li>
+      </ol>
+    </div>
+  </section>
+
   <section class="section container" id="fix" aria-labelledby="fix-title">
     <div class="split">
       <div class="section__head rule-bar">
@@ -119,12 +143,12 @@
         <p class="ph-label">Placeholder: the owner confirms this list. Items are examples.</p>
       </div>
       <ol class="lots placeholder">
-        <li><span class="lot__no">1</span><h3>Screens</h3><p>Example item</p></li>
-        <li><span class="lot__no">2</span><h3>Batteries</h3><p>Example item</p></li>
-        <li><span class="lot__no">3</span><h3>Charging ports</h3><p>Example item</p></li>
-        <li><span class="lot__no">4</span><h3>Back glass</h3><p>Example item</p></li>
-        <li><span class="lot__no">5</span><h3>Cameras</h3><p>Example item</p></li>
-        <li><span class="lot__no">6</span><h3>Water damage</h3><p>Example item</p></li>
+        <li id="fix-screens"><span class="lot__no">1</span><h3>Screens</h3><p>Example item</p></li>
+        <li id="fix-batteries"><span class="lot__no">2</span><h3>Batteries</h3><p>Example item</p></li>
+        <li id="fix-ports"><span class="lot__no">3</span><h3>Charging ports</h3><p>Example item</p></li>
+        <li id="fix-back"><span class="lot__no">4</span><h3>Back glass</h3><p>Example item</p></li>
+        <li id="fix-cameras"><span class="lot__no">5</span><h3>Cameras</h3><p>Example item</p></li>
+        <li id="fix-water"><span class="lot__no">6</span><h3>Water damage</h3><p>Example item</p></li>
       </ol>
     </div>
   </section>
@@ -146,7 +170,7 @@
       <div class="reviews__count">
         <h2 id="reviews-title" class="visually-hidden">Reviews</h2>
         <p class="fitted" aria-hidden="true"><span class="fit fit--count">545 reviews</span></p>
-        <p class="reviews__line"><span class="figure">4.7</span> stars on Google from 545 reviews.</p>
+        <p class="reviews__line"><span class="figure" data-odo>4.7</span> stars on Google from <span data-odo>545</span> reviews.</p>
         <a class="reviews__link" href="https://www.google.com/maps/place/Wireless+Deal+Phone+Repair/data=!4m7!3m6!1s0x89c245cdb0598baf:0xac61d29f3409a535!8m2!3d40.5889568!4d-73.9602829!16s%2Fg%2F11h91dxygr!19sChIJr4tZsM1FwokRNaUJNJ_SYaw?hl=en" rel="noopener">Read all 545 reviews on Google</a>
       </div>
       <ul class="cards">
