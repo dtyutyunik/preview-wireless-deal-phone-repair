@@ -85,7 +85,6 @@
       <a class="btn btn--call" href="tel:+17187694040"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Call for a quote</a>
       <a class="btn btn--line" href="https://www.google.com/maps/place/Wireless+Deal+Phone+Repair/data=!4m7!3m6!1s0x89c245cdb0598baf:0xac61d29f3409a535!8m2!3d40.5889568!4d-73.9602829!16s%2Fg%2F11h91dxygr!19sChIJr4tZsM1FwokRNaUJNJ_SYaw?hl=en" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Get directions</a>
     </div>
-    <p class="hero__phone">Or dial <a href="tel:+17187694040">(718) 769-4040</a></p>
   </div>
 
   <figure class="hero__photo">
@@ -131,26 +130,31 @@
           <p>Broken glass, black spots, lines or a touch screen that stopped answering. The screen comes off first.</p>
         </div>
         <button class="prob" role="tab" aria-selected="false" data-step="1" id="t1" aria-controls="p1">
-          <span class="prob__n">2</span><span class="prob__t">Screen replacement</span>
+          <span class="prob__n">2</span><span class="prob__t">Battery drains fast</span>
         </button>
         <div class="prob__panel" role="tabpanel" id="p1" aria-labelledby="t1" hidden>
-          <p>Old display out, new one in. Call with your exact model to ask about parts and price.</p>
-        </div>
-        <button class="prob" role="tab" aria-selected="false" data-step="2" id="t2" aria-controls="p2">
-          <span class="prob__n">3</span><span class="prob__t">Battery drains fast</span>
-        </button>
-        <div class="prob__panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
           <p>Dies by lunch, shuts off at 30%, or the back is bulging. A swollen battery should come out soon.</p>
         </div>
+        <button class="prob" role="tab" aria-selected="false" data-step="2" id="t2" aria-controls="p2">
+          <span class="prob__n">3</span><span class="prob__t">Won't charge</span>
+        </button>
+        <div class="prob__panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+          <p>The cable feels loose, or the phone only charges at an angle. The charging port connects to the board.</p>
+        </div>
         <button class="prob" role="tab" aria-selected="false" data-step="3" id="t3" aria-controls="p3">
-          <span class="prob__n">4</span><span class="prob__t">Won't charge, camera, water</span>
+          <span class="prob__n">4</span><span class="prob__t">Camera problems</span>
         </button>
         <div class="prob__panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
-          <p>Loose charging port, blurry camera, or a phone that took a swim. These live deeper inside, next to the board.</p>
+          <p>Blurry photos, a black screen in the camera app, or cracked lens glass.</p>
+        </div>
+        <button class="prob" role="tab" aria-selected="false" data-step="4" id="t4" aria-controls="p4">
+          <span class="prob__n">5</span><span class="prob__t">Water damage</span>
+        </button>
+        <div class="prob__panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+          <p>Dropped it in the sink or caught in the rain? Power it off and bring it in. Water reaches every part inside.</p>
         </div>
         <div class="probs__end">
           <a class="btn btn--call" href="tel:+17187694040">Call about your phone</a>
-          <p class="note">Example repair list for this preview. The shop confirms what it fixes.</p>
         </div>
       </div>
     </div>
@@ -162,33 +166,28 @@
   <div class="wrap">
     <div class="fix__head">
       <h2 id="fix-title">What we fix</h2>
-      <p class="note note--dark">Example list. The owner confirms the real repairs and brands.</p>
+      <p>Bring it to the counter or call first to check on your part.</p>
     </div>
-    <ul class="tiles">
-      <li class="tile tile--big">
-        <img src="assets/photos/screen.webp" width="800" height="1050" alt="A phone with a badly shattered front screen on a blue surface." loading="lazy">
-        <span class="ph">Placeholder photo</span>
-        <div class="tile__body"><h3>Cracked screens</h3><p>Front glass and displays.</p><a href="tel:+17187694040">Ask about a screen</a></div>
+    <ul class="svcs">
+      <li class="svc">
+        <div class="svc__img"><img src="assets/photos/screen.webp" width="800" height="1050" alt="A phone with a badly shattered front screen on a blue surface." loading="lazy"><span class="ph">Placeholder photo</span></div>
+        <div class="svc__body"><h3>Cracked screens</h3><p>Front glass and displays.</p><a href="tel:+17187694040">Ask about a screen</a></div>
       </li>
-      <li class="tile">
-        <img src="assets/photos/battery.webp" width="900" height="450" alt="Gloved hands lifting a connector next to a phone battery." loading="lazy">
-        <span class="ph">Placeholder photo</span>
-        <div class="tile__body"><h3>Batteries</h3><p>Fast drain and sudden shutoffs.</p><a href="tel:+17187694040">Ask about a battery</a></div>
+      <li class="svc">
+        <div class="svc__img"><img src="assets/photos/battery.webp" width="900" height="450" alt="Gloved hands lifting a connector next to a phone battery." loading="lazy"><span class="ph">Placeholder photo</span></div>
+        <div class="svc__body"><h3>Batteries</h3><p>Fast drain and sudden shutoffs.</p><a href="tel:+17187694040">Ask about a battery</a></div>
       </li>
-      <li class="tile">
-        <img src="assets/photos/port.webp" width="900" height="450" alt="Close-up of a phone's charging port." loading="lazy">
-        <span class="ph">Placeholder photo</span>
-        <div class="tile__body"><h3>Charging ports</h3><p>Loose cable, no charge.</p><a href="tel:+17187694040">Ask about a port</a></div>
+      <li class="svc">
+        <div class="svc__img"><img src="assets/photos/port.webp" width="900" height="450" alt="Close-up of a phone's charging port." loading="lazy"><span class="ph">Placeholder photo</span></div>
+        <div class="svc__body"><h3>Charging ports</h3><p>Loose cable, no charge.</p><a href="tel:+17187694040">Ask about a port</a></div>
       </li>
-      <li class="tile">
-        <img src="assets/photos/backglass.webp" width="900" height="1047" alt="The cracked glass back of a phone on a repair mat." loading="lazy">
-        <span class="ph">Placeholder photo</span>
-        <div class="tile__body"><h3>Back glass</h3><p>Shattered backs and camera covers.</p><a href="tel:+17187694040">Ask about back glass</a></div>
+      <li class="svc">
+        <div class="svc__img"><img src="assets/photos/backglass.webp" width="900" height="1047" alt="The cracked glass back of a phone on a repair mat." loading="lazy"><span class="ph">Placeholder photo</span></div>
+        <div class="svc__body"><h3>Back glass</h3><p>Shattered backs and camera covers.</p><a href="tel:+17187694040">Ask about back glass</a></div>
       </li>
-      <li class="tile">
-        <img src="assets/photos/board.webp" width="900" height="600" alt="Macro photo of a circuit board." loading="lazy">
-        <span class="ph">Placeholder photo</span>
-        <div class="tile__body"><h3>Water damage</h3><p>Dropped it in? Bring it in.</p><a href="tel:+17187694040">Ask about water damage</a></div>
+      <li class="svc">
+        <div class="svc__img"><img src="assets/photos/board.webp" width="900" height="600" alt="Macro photo of a circuit board." loading="lazy"><span class="ph">Placeholder photo</span></div>
+        <div class="svc__body"><h3>Water damage</h3><p>Dropped it in? Bring it in.</p><a href="tel:+17187694040">Ask about water damage</a></div>
       </li>
     </ul>
   </div>
@@ -198,8 +197,8 @@
 <section class="quote" id="quote" aria-labelledby="quote-title">
   <div class="wrap quote__grid">
     <div class="quote__intro">
-      <h2 id="quote-title">What will my repair cost?</h2>
-      <p>Prices depend on the model. Pick yours and we'll tell you what to say when you call.</p>
+      <h2 id="quote-title">Get a repair quote</h2>
+      <p>Prices depend on the phone and the part, so quotes are given by phone. Pick your phone and the problem below. You'll get everything the shop needs to know, ready for your call.</p>
       <figure class="quote__photo">
         <img src="assets/photos/hands-wide.webp" width="1000" height="508" alt="Gloved hands working on an opened phone with tweezers." loading="lazy">
         <figcaption class="ph">Placeholder photo</figcaption>
@@ -224,9 +223,8 @@
           <option value="a checkup">Something else</option>
         </select>
       </label>
-      <p class="quote__say" aria-live="polite">Say: <b data-say>"I need a screen repair on my iPhone."</b> Have the exact model ready. It's in Settings, under About.</p>
-      <a class="btn btn--call btn--wide" href="tel:+17187694040">Call for a quote<span class="wide-only">, (718) 769-4040</span></a>
-      <p class="note note--dark">Example tool. Prices show here once the shop shares its list. No prices were made up.</p>
+      <p class="quote__say" aria-live="polite"><span class="quote__say-k">When you call, say</span> <b data-say>"I need a screen repair on my iPhone."</b> Have the exact model ready. It's in Settings, under About.</p>
+      <a class="btn btn--call btn--wide" href="tel:+17187694040"><span>Call for a quote<span class="wide-only"> at (718) 769-4040</span></span></a>
     </div>
   </div>
 </section>
@@ -243,10 +241,6 @@
       <p class="score"><span class="score__n">4.7</span><span class="stars stars--big" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="part"></i></span></p>
       <p class="score__line">4.7 out of 5 stars from <b>545 Google reviews.</b></p>
       <a class="btn btn--ink" href="https://www.google.com/maps/place/Wireless+Deal+Phone+Repair/data=!4m7!3m6!1s0x89c245cdb0598baf:0xac61d29f3409a535!8m2!3d40.5889568!4d-73.9602829!16s%2Fg%2F11h91dxygr!19sChIJr4tZsM1FwokRNaUJNJ_SYaw?hl=en" rel="noopener">Read all 545 reviews on Google</a>
-      <blockquote class="slot">
-        <p>Placeholder: the shop's favorite Google review goes here, with the customer's permission.</p>
-        <footer>Customer name, Google review</footer>
-      </blockquote>
     </div>
   </div>
 </section>
@@ -254,30 +248,32 @@
 <!-- FAQ -->
 <section class="faq" aria-labelledby="faq-title">
   <div class="wrap faq__grid">
-    <div class="faq__side">
-      <h2 id="faq-title">Before you come in</h2>
-      <figure class="faq__photo">
-        <img src="assets/photos/tools.webp" width="800" height="727" alt="A phone battery, a logic board and a precision screwdriver on a blue repair mat." loading="lazy">
-        <figcaption class="ph">Placeholder photo</figcaption>
-      </figure>
-    </div>
+    <h2 id="faq-title">Before you come in</h2>
+    <figure class="faq__photo">
+      <img src="assets/photos/tools.webp" width="800" height="727" alt="A phone battery, a logic board and a precision screwdriver on a blue repair mat." loading="lazy">
+      <figcaption class="ph">Placeholder photo</figcaption>
+    </figure>
     <div class="faq__list">
       <details>
         <summary>How much does a repair cost?</summary>
-        <p>It depends on the phone and the part. Call with your model and the problem for a price. Placeholder: the shop's price list can go here.</p>
+        <p>It depends on the phone and the part. Call with your exact model and the problem, and the shop will give you a price.</p>
       </details>
       <details>
         <summary>How long will it take?</summary>
-        <p>Ask when you call. Placeholder: typical repair times, confirmed by the shop.</p>
+        <p>That depends on the repair and whether your part is in stock. Ask when you call and the shop can tell you.</p>
       </details>
       <details>
         <summary>Do I need an appointment?</summary>
-        <p>The shop is open every day from 10am to 7pm. Call ahead to check they have your part. Placeholder: walk-in policy, confirmed by the shop.</p>
+        <p>The shop is open every day from 10am to 7pm. Call ahead to check they have your part.</p>
       </details>
       <details>
         <summary>Is there a warranty?</summary>
-        <p>Placeholder: warranty length and what it covers, from the shop.</p>
+        <p>Ask about the warranty on your repair when you call or when you drop off your phone.</p>
       </details>
+      <div class="faq__end">
+        <p>Still have a question?</p>
+        <a class="btn btn--ink" href="tel:+17187694040">Call (718) 769-4040</a>
+      </div>
     </div>
   </div>
 </section>
@@ -294,15 +290,21 @@
         Sheepshead Bay
       </address>
       <p class="visit__hours"><span class="status status--light" data-status><span class="status__dot"></span><span data-status-text>Open every day, 10am to 7pm</span></span></p>
-      <p class="visit__days">Monday to Sunday, 10am to 7pm. Holiday hours: placeholder, shop to confirm.</p>
+      <p class="visit__days">Monday to Sunday, 10am to 7pm.</p>
       <div class="hero__cta">
         <a class="btn btn--call" href="https://www.google.com/maps/place/Wireless+Deal+Phone+Repair/data=!4m7!3m6!1s0x89c245cdb0598baf:0xac61d29f3409a535!8m2!3d40.5889568!4d-73.9602829!16s%2Fg%2F11h91dxygr!19sChIJr4tZsM1FwokRNaUJNJ_SYaw?hl=en" rel="noopener">Get directions</a>
         <a class="btn btn--line" href="tel:+17187694040">Call (718) 769-4040</a>
       </div>
     </div>
-    <div class="map">
-      <iframe title="Map of Wireless Deal Phone Repair, 2769 Coney Island Ave, Brooklyn" src="https://maps.google.com/maps?q=2769%20Coney%20Island%20Ave%2C%20Brooklyn%2C%20NY%2011235&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-      <a class="map__fallback" href="https://www.google.com/maps/place/Wireless+Deal+Phone+Repair/data=!4m7!3m6!1s0x89c245cdb0598baf:0xac61d29f3409a535!8m2!3d40.5889568!4d-73.9602829!16s%2Fg%2F11h91dxygr!19sChIJr4tZsM1FwokRNaUJNJ_SYaw?hl=en" rel="noopener">Map not loading? Open it in Google Maps.</a>
+    <div class="map-col">
+      <div class="map">
+        <div class="map__load" aria-hidden="true">
+          <span class="map__pin"></span>
+          <span class="map__txt">Loading map<br><b>2769 Coney Island Ave</b></span>
+        </div>
+        <iframe title="Map of Wireless Deal Phone Repair, 2769 Coney Island Ave, Brooklyn" src="https://maps.google.com/maps?q=2769%20Coney%20Island%20Ave%2C%20Brooklyn%2C%20NY%2011235&amp;output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <a class="map__ext" href="https://www.google.com/maps/place/Wireless+Deal+Phone+Repair/data=!4m7!3m6!1s0x89c245cdb0598baf:0xac61d29f3409a535!8m2!3d40.5889568!4d-73.9602829!16s%2Fg%2F11h91dxygr!19sChIJr4tZsM1FwokRNaUJNJ_SYaw?hl=en" rel="noopener">Open in Google Maps<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3h7v7h-2V6.4l-9.3 9.3-1.4-1.4L17.6 5H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg></a>
     </div>
   </div>
 </section>
@@ -317,6 +319,7 @@
     </div>
     <div class="foot__small">
       <p>Concept preview by Dmitriy, not the official site of Wireless Deal Phone Repair.</p>
+      <p>Preview note: the repair list, FAQ answers and quote helper are examples for this concept. The shop confirms its real services, prices and policies.</p>
       <p>Placeholder photos from Unsplash: Fotografia Lui Vlad, Vitalijus, Gavin Phillips, Alexandre Debi&egrave;ve, Clint Bustrillos (Unsplash License). None of them show the real shop.</p>
     </div>
   </div>

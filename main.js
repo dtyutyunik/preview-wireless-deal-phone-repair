@@ -146,15 +146,29 @@
       .to(tag("battery"), { opacity: 1, duration: .1 }, 1.9)
       .addLabel("s2", 2);
 
-    // 2 to 3: board, front camera and earpiece come out.
-    [board, camera, speaker].forEach(function (el, k) {
+    // 2 to 3: won't charge. The board and earpiece come out (the port sits on the board).
+    [board, speaker].forEach(function (el, k) {
       var t0 = 2 + k * .08;
       tl.to(el, { scale: 1.1, filter: lift, zIndex: 8, duration: .18, ease: "power2.out" }, t0)
         .to(el, { x: 0, y: 0, duration: .55 }, t0 + .18)
         .to(el, { scale: 1, filter: rest, duration: .18 }, t0 + .73);
     });
-    tl.to([tag("board"), tag("camera")], { opacity: 1, duration: .1, stagger: .03 }, 2.88)
+    tl.to(tag("board"), { opacity: 1, duration: .1 }, 2.88)
       .addLabel("s3", 3);
+
+    // 3 to 4: camera problems. The front camera comes out.
+    tl.to(camera, { scale: 1.1, filter: lift, zIndex: 8, duration: .2, ease: "power2.out" }, 3)
+      .to(camera, { x: 0, y: 0, duration: .55 }, 3.2)
+      .to(camera, { scale: 1, filter: rest, duration: .2 }, 3.75)
+      .to(tag("camera"), { opacity: 1, duration: .1 }, 3.88)
+      .addLabel("s4", 4);
+
+    // 4 to 5: water damage. Every part is out on the mat; they lift together for a check.
+    var parts = [display, battery, board, camera, speaker];
+    tl.to(parts, { scale: 1.06, filter: lift, duration: .35, ease: "power2.out", stagger: .05 }, 4.1)
+      .to(parts, { scale: 1, filter: rest, duration: .35, stagger: .05 }, 4.55)
+      .addLabel("s5", 5);
+    var STEPS = tabs.length; // tab k shows the bench at time k + 1
 
     var pin = document.querySelector("[data-pin]");
     var st = null;
@@ -165,12 +179,12 @@
         st = ST.create({
           trigger: pin,
           start: "top 64px",
-          end: "+=2200",
+          end: "+=3000",
           pin: true,
           scrub: 0.7,
           animation: tl,
           invalidateOnRefresh: true,
-          onUpdate: function (self) { selectTab(Math.min(3, Math.round(self.progress * 3))); }
+          onUpdate: function (self) { selectTab(Math.max(0, Math.min(STEPS - 1, Math.round(self.progress * STEPS) - 1))); }
         });
       } else {
         tl.progress(0);
@@ -183,13 +197,13 @@
       t.addEventListener("click", function () {
         selectTab(k);
         if (st) {
-          var y = st.start + (st.end - st.start) * (k / 3) + 2;
+          var y = st.start + (st.end - st.start) * ((k + 1) / STEPS) - 2;
           if (lenis) lenis.scrollTo(y, { duration: 1.2 }); else window.scrollTo({ top: y, behavior: "smooth" });
         } else if (reduce) {
-          tl.progress(k / 3);
+          tl.progress((k + 1) / STEPS);
         } else {
           gsap.killTweensOf(tl);
-          gsap.to(tl, { time: k, duration: Math.max(.5, Math.abs(tl.time() - k) * .9), ease: "power1.inOut" });
+          gsap.to(tl, { time: k + 1, duration: Math.max(.5, Math.abs(tl.time() - k - 1) * .9), ease: "power1.inOut" });
         }
       });
       t.addEventListener("keydown", function (ev) {
