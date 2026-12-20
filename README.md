@@ -1,52 +1,64 @@
-# Wireless Deal Phone Repair: concept preview site
+# Wireless Deal Phone Repair: concept preview site (v3)
 
-A free concept preview of a one-page website for Wireless Deal Phone Repair, a phone repair shop in Sheepshead Bay, Brooklyn. It shows the owner what their own site could look like. It is not the official site and is not published.
+A free concept preview of a one-page website for Wireless Deal Phone Repair, 2769 Coney Island Ave, Sheepshead Bay, Brooklyn. It shows the owner what their own site could look like. It is not the official site and is not published.
 
-Look: Broadside: a printed storefront bill. Buff paper, near-black ink, tall Six Caps wood-type capitals over Bevan and Archivo Narrow, heavy rules, one vermilion band for the quote call.
+## Look
 
-## Signature piece: "Inside your phone" (an illustration)
+The storefront, cleaned up. Royal blue like the PHONE REPAIR sign, white condensed caps with the sign's red drop shadow (Barlow Condensed), Manrope for reading, signal yellow for every call button, a lime dot for "open now", white and silver surfaces like the slatwall interior. The repair bench section is dark navy so the blue silicone mat glows.
 
-A line drawing of a generic smartphone that comes apart as you scroll: front glass, display, frame and charging port, camera module, logic board, battery, back glass. Each layer has a numbered leader line, and the key beside it links each part to the matching "What we fix" item. Hovering a key row lights that part in vermilion.
+## Signature piece: the repair bench
 
-- It is an illustration of a typical phone, not any real brand or model, and it is captioned "Illustration of a typical phone. Ask us about your model."
-- Built in inline SVG and a little JS. No libraries, no WebGL.
-- Wide screens: the section pins while you scroll and the layers separate. Phones: it takes itself apart once when it comes into view. Reduced motion or no JS: the fully exploded diagram shows, still.
-- The part to repair links (logic board to water damage, and so on) follow the example "What we fix" list, which the owner confirms.
+"What's wrong with your phone?" A real photo of a blue repair mat. A phone with a cracked screen lies on it. As you scroll (desktop, the section pins), the cracked screen lifts and flips onto the mat, then the battery comes out, then the logic board, front camera and earpiece. The last frame is the full teardown laid out as in the original photo. Each step selects a matching problem on the right ("Cracked screen", "Screen replacement", "Battery drains fast", "Won't charge, camera, water") with a Call button.
 
-Small touches: the 4.7 rating and 545 review count roll into place once when visible (odometer), and the placeholder "Book a repair" button draws a checkmark and says it is an example only.
+- Built from stock photos, not drawings. `assets/bench/mat.webp` is one Unsplash teardown photo with the moving parts removed and the mat filled in; the parts are cut out of the same photo (`battery`, `board`, `camera`, `speaker`, `display`) and the cracked screen comes from a second photo by the same photographer on the same mat. They are positioned in the 1600 x 1066 photo's coordinates, so the final frame matches the source photo.
+- GSAP + ScrollTrigger (scrub, pin) and Lenis smooth scroll, from jsDelivr. No build step.
+- Phones and tablets: no pinning. Tap a problem and the phone animates to that step. Reduced motion: no smooth scroll or pinning, taps jump straight to the step. Without JS: the finished teardown shows, and all text is in the HTML.
+
+## Sections
+
+Hero (address, rating 4.7 from 545 Google reviews, open-now status, Call and Directions), repair bench, "What we fix" photo grid, quote helper (pick a phone and a problem, it writes the sentence to say on the phone, no prices), Google rating, FAQ, visit (address, hours, full-color Google Map), footer. Mobile has a sticky Call / Directions bar once the hero buttons scroll away.
 
 ## Placeholders the owner must fill
 
-Every dashed box or dashed text on the page is a placeholder. Nothing in them is real yet.
-
-- Repair price list: models and prices (no prices were invented).
-- What we fix: the real list of repairs (current items are labeled examples).
-- Warranty and turnaround: length, coverage, typical repair time.
-- "Text a photo for a quote" button: needs a number that takes texts.
-- "Book a repair" button: connects to Square, Setmore or another booking app.
-- Review cards: the owner's chosen Google reviews (with permission).
-- Storefront photo.
+- The real repair list and brands (the grid and the bench list are labeled examples).
+- Prices for the quote helper (none were invented).
+- Repair times, walk-in policy, warranty (FAQ answers are placeholders).
+- A favorite Google review, with permission.
 - Holiday hours.
+- Real photos of the shop and its bench to replace the stock photos.
 
+Real facts used: name, address, phone, hours (every day 10am to 7pm), Google rating and review count, map location.
 
-Real facts used: name, address, phone, hours, Google rating and review count, map location.
+## Photo credits
+
+All photos are placeholders from Unsplash (Unsplash License). None of them show the real shop.
+
+| File | Photographer | Source |
+|---|---|---|
+| `assets/bench/*` (mat, battery, board, camera, speaker, display), `photos/tools.webp` | Fotografia Lui Vlad | https://unsplash.com/photos/iphone-components-are-disassembled-on-a-blue-mat-8MCqpmAtBs0 |
+| `assets/bench/front.webp`, `photos/screen.webp` | Fotografia Lui Vlad | https://unsplash.com/photos/broken-smartphone-screen-on-a-blue-surface-pKw0NaV8Ubk |
+| `photos/hero.webp`, `hero-m.webp`, `backglass.webp` | Fotografia Lui Vlad | https://unsplash.com/photos/a-disassembled-iphone-and-repair-tools-on-a-mat-A-EtdVkNSCA |
+| `photos/battery.webp`, `hands-wide.webp` | Vitalijus | https://unsplash.com/photos/a-person-in-blue-gloves-is-repairing-a-cell-phone-6E3oMj688Nk |
+| `photos/port.webp` | Gavin Phillips | https://unsplash.com/photos/close-up-of-a-red-smartphone-charging-port-gXxZKh7UJJo |
+| `photos/board.webp` | Alexandre Debiève | https://unsplash.com/photos/macro-photography-of-black-circuit-board-FO7JIlwjOtU |
+| `photos/tech.webp` | Clint Bustrillos | https://unsplash.com/photos/man-repairing-android-smartphone-K7OUs6y_cm8 |
 
 ## Preview locally
 
-Open `index.html` in a browser, or run `python3 -m http.server 8000` in this folder and visit http://localhost:8000.
+Run `python3 -m http.server 8000` in this folder and visit http://localhost:8000.
 
 ## Files
 
-- `index.html`: the page, with LocalBusiness (MobilePhoneStore) JSON-LD.
-- `styles.css`: page styles. It imports `tokens.css` (colors, fonts, spacing) and `base.css` (resets).
-- `main.js`: open now badge and today's hours row in New York time, the exploded phone scroll, the odometer and the checkmark. The page works without it.
-- `robots.txt`: blocks all crawlers while this is a preview. The page also has a noindex meta tag.
+- `index.html`: the page, with MobilePhoneStore JSON-LD, noindex meta tag.
+- `styles.css`: all styles.
+- `main.js`: open-now status in New York time, sticky header and mobile dock, quote helper, the repair bench.
+- `assets/`: WebP photos and bench cutouts (about 0.6 MB total).
+- `robots.txt`: blocks all crawlers while this is a preview.
 
 ## Deploy on GitHub Pages (later, once approved)
 
 1. Fill every placeholder and remove the concept-preview banner and footer line.
 2. Remove the `noindex` meta tag and change `robots.txt` to allow crawling.
-3. Push this folder to a GitHub repo, then Settings > Pages > Deploy from branch `main`, root folder.
-4. Optionally add a custom domain under Pages settings and a canonical tag.
+3. Push to a GitHub repo, then Settings > Pages > Deploy from branch `main`, root folder.
 
-No build step, no frameworks. Only Google Fonts and the Google Maps embed load from outside.
+No build step. Google Fonts, jsDelivr (GSAP, Lenis) and the Google Maps embed load from outside.

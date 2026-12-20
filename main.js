@@ -1,181 +1,205 @@
-/* Open now badge, today's row, and fitted display lines. The page reads fine without this script. */
+/* Wireless Deal concept preview. Everything important is already in the HTML;
+   this file adds the open-now badge, the sticky bits and the repair bench. */
 (function () {
-  // Hours per weekday (0 = Sunday), in minutes from midnight. null = closed.
-  var HOURS = { 0: [600, 1140], 1: [600, 1140], 2: [600, 1140], 3: [600, 1140], 4: [600, 1140], 5: [600, 1140], 6: [600, 1140] };
-  var DAYS = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var desktop = window.matchMedia("(min-width: 900px)");
 
-  function nowInNewYork() {
-    var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
-    var get = function (t) { var p = parts.find(function (x) { return x.type === t; }); return p ? p.value : ''; };
-    return { day: DAYS[get('weekday')], minutes: (parseInt(get('hour'), 10) % 24) * 60 + parseInt(get('minute'), 10) };
-  }
-
-  function update() {
-    var n = nowInNewYork();
-    var h = HOURS[n.day];
-    var open = !!h && n.minutes >= h[0] && n.minutes < h[1];
-    document.querySelectorAll('[data-status]').forEach(function (el) {
-      el.textContent = open ? 'Open now, until 7pm' : 'Closed now, opens 10am';
-      el.classList.toggle('is-open', open);
-      el.hidden = false;
+  /* Open now, in New York time. Hours: every day, 10am to 7pm. */
+  function nyNow() {
+    var parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/New_York", hour: "numeric", minute: "numeric", hour12: false
+    }).formatToParts(new Date());
+    var h = 0, m = 0;
+    parts.forEach(function (p) {
+      if (p.type === "hour") h = parseInt(p.value, 10) % 24;
+      if (p.type === "minute") m = parseInt(p.value, 10);
     });
-    document.querySelectorAll('tr[data-day]').forEach(function (row) {
-      var today = Number(row.getAttribute('data-day')) === n.day;
-      row.classList.toggle('is-today', today);
-      if (today) row.setAttribute('aria-current', 'date'); else row.removeAttribute('aria-current');
-    });
+    return h * 60 + m;
   }
-
-  function fit() {
-    document.querySelectorAll('.fitted').forEach(function (box) {
-      var w = box.clientWidth;
-      box.querySelectorAll('.fit').forEach(function (line) {
-        line.style.fontSize = '';
-        var lw = line.getBoundingClientRect().width;
-        if (!lw || !w) return;
-        var size = parseFloat(getComputedStyle(line).fontSize);
-        line.style.fontSize = (size * w / lw).toFixed(2) + 'px';
-      });
+  function paintStatus() {
+    var t = nyNow(), open = t >= 600 && t < 1140;
+    var text = open ? "Open now, until 7pm" : (t < 600 ? "Closed now, opens 10am today" : "Closed now, opens 10am tomorrow");
+    document.querySelectorAll("[data-status]").forEach(function (el) {
+      el.classList.toggle("is-closed", !open);
+      var s = el.querySelector("[data-status-text]");
+      if (s) s.textContent = text;
     });
   }
+  paintStatus();
+  setInterval(paintStatus, 60000);
 
-  update();
-  setInterval(update, 60000);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); else fit();
-  var t;
-  window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fit, 120); });
-})();
-
-/* Signature: scroll-driven exploded phone (an illustration), plus odometer and checkmark micro-interactions.
-   Without this script the diagram shows fully exploded and the numbers read as plain text. */
-(function () {
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var wide = window.matchMedia('(min-width: 60.0625rem) and (min-height: 640px)');
-
-  /* ---- exploded phone ---- */
-  var sec = document.querySelector('.xp');
-  var svg = sec && sec.querySelector('.xp-svg');
-  if (svg) {
-    var M = svg.getAttribute('data-m').split(' ').map(Number);
-    var CX = +svg.getAttribute('data-cx'), BASE = +svg.getAttribute('data-base'), GAP = +svg.getAttribute('data-gap'), SHIFT = +svg.getAttribute('data-shift');
-    var layers = [].slice.call(svg.querySelectorAll('.xp-layer'));
-    var labels = [].slice.call(svg.querySelectorAll('.xp-label'));
-    var anchors = layers.map(function (g) {
-      var ax = +g.getAttribute('data-ax'), ay = +g.getAttribute('data-ay');
-      return [M[0] * ax + M[2] * ay, M[1] * ax + M[3] * ay];
-    });
-    var shown = -1;
-    var ease = function (t) { return 1 - Math.pow(1 - t, 3); };
-    var draw = function (p) {
-      if (Math.abs(p - shown) < 0.001) return;
-      shown = p;
-      layers.forEach(function (g, i) {
-        var oy = BASE - i * GAP * p - (1 - p) * SHIFT;
-        g.setAttribute('transform', 'translate(' + CX + ' ' + oy.toFixed(1) + ')');
-        var lab = labels[i];
-        var x1 = CX + anchors[i][0], y1 = oy + anchors[i][1];
-        var ln = lab.querySelector('.xp-lead'), dot = lab.querySelector('.xp-dot');
-        ln.setAttribute('x1', x1.toFixed(1)); ln.setAttribute('y1', y1.toFixed(1));
-        dot.setAttribute('cx', x1.toFixed(1)); dot.setAttribute('cy', y1.toFixed(1));
-        // each label arrives as its layer clears the one below
-        var on = Math.min(1, Math.max(0, p * 7 - (6 - i) * 0.7));
-        lab.style.opacity = (0.15 + 0.85 * on).toFixed(2);
-      });
-    };
-    var scrub = function () {
-      var r = sec.getBoundingClientRect();
-      var span = r.height - window.innerHeight;
-      var t = span > 0 ? Math.min(1, Math.max(0, (-r.top) / span)) : 1;
-      draw(ease(Math.min(1, t / 0.8)));
-    };
-    var ticking = false;
-    var onScroll = function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; scrub(); }); } };
-    var playOnce = function () {
-      // small screens: one gentle take-apart when the diagram comes into view
-      var io = new IntersectionObserver(function (es) {
-        if (!es[0].isIntersecting) return;
-        io.disconnect();
-        var t0 = null;
-        var step = function (ts) { if (t0 === null) t0 = ts; var t = Math.min(1, (ts - t0) / 1800); draw(ease(t)); if (t < 1) requestAnimationFrame(step); };
-        draw(0); requestAnimationFrame(step);
-      }, { threshold: 0.35 });
-      io.observe(svg);
-    };
-    var setView = function () {
-      // crop the empty margins on narrow screens so the numbers stay readable
-      svg.setAttribute('viewBox', wide.matches || window.innerWidth > 960 ? '0 0 1000 1000' : '250 30 560 950');
-    };
-    var mode = function () {
-      window.removeEventListener('scroll', onScroll);
-      sec.classList.remove('is-scrub');
-      setView();
-      if (reduce.matches) { draw(1); return; }
-      if (wide.matches) {
-        sec.classList.add('is-scrub');
-        window.addEventListener('scroll', onScroll, { passive: true });
-        scrub();
-      } else if ('IntersectionObserver' in window) {
-        playOnce();
-      } else { draw(1); }
-    };
-    mode();
-    [reduce, wide].forEach(function (mq) { if (mq.addEventListener) mq.addEventListener('change', mode); });
-
-    // light a part from the key
-    var light = function (part) {
-      svg.classList.toggle('is-lit', !!part);
-      [].forEach.call(sec.querySelectorAll('[data-part]'), function (el) { el.classList.toggle('is-lit', el.getAttribute('data-part') === part); });
-    };
-    [].forEach.call(sec.querySelectorAll('.xp__key li'), function (li) {
-      var part = li.getAttribute('data-part');
-      li.addEventListener('mouseenter', function () { light(part); });
-      li.addEventListener('mouseleave', function () { light(null); });
-      li.addEventListener('focusin', function () { light(part); });
-      li.addEventListener('focusout', function () { light(null); });
-    });
+  /* Header shadow and the mobile call dock. */
+  var top = document.querySelector("[data-top]");
+  var dock = document.querySelector("[data-dock]");
+  var heroCta = document.querySelector(".hero__cta");
+  if ("IntersectionObserver" in window && heroCta) {
+    new IntersectionObserver(function (e) {
+      var gone = !e[0].isIntersecting;
+      if (dock) dock.classList.toggle("is-on", gone);
+      if (top) top.classList.toggle("is-stuck", gone);
+    }).observe(heroCta);
   }
 
-  /* ---- odometer: digits roll into place once, when visible ---- */
-  var odos = [].slice.call(document.querySelectorAll('[data-odo]'));
-  if (odos.length && !reduce.matches && 'IntersectionObserver' in window) {
-    odos.forEach(function (el) {
-      var txt = el.textContent.trim();
-      var sr = document.createElement('span'); sr.className = 'visually-hidden'; sr.textContent = txt;
-      var box = document.createElement('span'); box.className = 'odo'; box.setAttribute('aria-hidden', 'true');
-      txt.split('').forEach(function (ch, k) {
-        if (!/\d/.test(ch)) { var c = document.createElement('span'); c.className = 'odo__c'; c.textContent = ch; box.appendChild(c); return; }
-        var s = document.createElement('span'); s.className = 'odo__s';
-        for (var n = 0; n < 20; n++) { var d = document.createElement('span'); d.textContent = n % 10; s.appendChild(d); }
-        s.setAttribute('data-to', 10 + Number(ch));
-        s.style.transitionDelay = (k * 90) + 'ms';
-        box.appendChild(s);
-      });
-      el.textContent = ''; el.appendChild(sr); el.appendChild(box);
+  /* Quote helper: builds the sentence to say on the phone. */
+  var say = document.querySelector("[data-say]");
+  var problem = document.querySelector("[data-problem]");
+  function paintSay() {
+    var b = document.querySelector('input[name="brand"]:checked');
+    var brand = b ? b.value : "phone";
+    var mine = brand === "phone" ? "my phone" : "my " + brand;
+    var p = problem.value;
+    var line = p === "water damage" ? "My " + (brand === "phone" ? "phone" : brand) + " has water damage."
+      : p === "a checkup" ? "Something is wrong with " + mine + ". Can you take a look?"
+      : "I need " + p + " on " + mine + ".";
+    say.textContent = "\u201C" + line + "\u201D";
+  }
+  if (say && problem) {
+    problem.addEventListener("change", paintSay);
+    document.querySelectorAll('input[name="brand"]').forEach(function (r) { r.addEventListener("change", paintSay); });
+    paintSay();
+  }
+
+  /* Tabs for the bench (work without GSAP too). */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll("[data-step]"));
+  var current = -1;
+  function selectTab(i) {
+    if (i === current) return;
+    current = i;
+    tabs.forEach(function (t, k) {
+      var on = k === i;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      var panel = document.getElementById(t.getAttribute("aria-controls"));
+      if (panel) panel.hidden = !on;
     });
-    var io2 = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        io2.unobserve(e.target);
-        [].forEach.call(e.target.querySelectorAll('.odo__s'), function (s) {
-          s.style.transform = 'translateY(-' + (s.getAttribute('data-to') * 1.15) + 'em)';
+  }
+  selectTab(0);
+
+  window.addEventListener("load", function () {
+    var gsap = window.gsap, ST = window.ScrollTrigger;
+    var stage = document.querySelector("[data-stage-inner]");
+    if (!gsap || !ST || !stage) {
+      tabs.forEach(function (t, k) { t.addEventListener("click", function () { selectTab(k); }); });
+      return;
+    }
+    gsap.registerPlugin(ST);
+
+    /* Smooth scroll on desktop only. */
+    var lenis = null;
+    if (!reduce && desktop.matches && window.Lenis) {
+      lenis = new window.Lenis({ lerp: 0.12 });
+      lenis.on("scroll", ST.update);
+      gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
+      gsap.ticker.lagSmoothing(0);
+      document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        a.addEventListener("click", function (ev) {
+          var id = a.getAttribute("href");
+          if (id.length < 2) return;
+          var el = document.querySelector(id);
+          if (!el) return;
+          ev.preventDefault();
+          lenis.scrollTo(el, { offset: -64 });
         });
       });
-    }, { threshold: 0.6 });
-    odos.forEach(function (el) { io2.observe(el); });
-  }
+    }
 
-  /* ---- checkmark draw on the placeholder booking button ---- */
-  [].forEach.call(document.querySelectorAll('[data-check]'), function (btn) {
-    var say = btn.parentNode.querySelector('.check__say');
-    var timer;
-    btn.addEventListener('click', function (ev) {
-      ev.preventDefault();
-      btn.classList.remove('is-done');
-      void btn.offsetWidth;
-      btn.classList.add('is-done');
-      if (say) say.textContent = 'Example only. The real button opens your booking app.';
-      clearTimeout(timer);
-      timer = setTimeout(function () { btn.classList.remove('is-done'); if (say) say.textContent = ''; }, 4000);
+    /* Hero: one entrance for the photo. */
+    if (!reduce) {
+      gsap.from(".hero__photo img", { scale: 1.08, duration: 1.4, ease: "power3.out" });
+    }
+
+    /* The bench. Source photo is 1600 x 1066; parts start inside the phone
+       housing and end where they lie in the real teardown photo. */
+    var W = function () { return stage.clientWidth / 1600; };
+    function from(sel, sx, sy, fx, fy) {
+      return { x: function () { return (sx - fx) * W(); }, y: function () { return (sy - fy) * W(); } };
+    }
+    var q = function (n) { return stage.querySelector('[data-pc="' + n + '"]'); };
+    var front = q("front"), display = q("display"), battery = q("battery"), board = q("board"), camera = q("camera"), speaker = q("speaker");
+    var tag = function (n) { return stage.querySelector('[data-tag="' + n + '"]'); };
+
+    gsap.set(battery, Object.assign(from(0, 835, 410, 188, 420), { zIndex: 1 }));
+    gsap.set(board, Object.assign(from(0, 1000, 300, 548, 415), { zIndex: 2 }));
+    gsap.set(camera, Object.assign(from(0, 812, 268, 381, 221), { zIndex: 2 }));
+    gsap.set(speaker, Object.assign(from(0, 868, 270, 597, 235), { zIndex: 2 }));
+    gsap.set(display, Object.assign(from(0, 987, 250, 1169, 272), { scaleX: 0, zIndex: 6 }));
+    gsap.set(front, { zIndex: 7 });
+
+    var lift = "drop-shadow(0 26px 22px rgba(8, 30, 60, .45))";
+    var rest = "drop-shadow(0 2px 2px rgba(10, 40, 70, .35))";
+    var tl = gsap.timeline({ paused: true, defaults: { ease: "power2.inOut" } });
+
+    // 0 to 1: the cracked screen lifts, flips over and lands face down.
+    tl.addLabel("s0", 0)
+      .to(front, { scale: 1.07, y: function () { return -18 * W(); }, filter: lift, duration: .25, ease: "power2.out" }, 0)
+      .to(front, { x: function () { return (987 - 805) * W(); }, y: function () { return -12 * W(); }, scaleX: 0, duration: .3, ease: "power2.in" }, .25)
+      .to(display, { scaleX: 1.07, scaleY: 1.07, filter: lift, duration: .2, ease: "power2.out" }, .55)
+      .to(display, { x: 0, y: 0, scaleX: 1, scaleY: 1, filter: rest, duration: .25 }, .72)
+      .to(tag("screen"), { opacity: 1, duration: .1 }, .9)
+      .addLabel("s1", 1);
+
+    // 1 to 2: the battery comes out.
+    tl.to(battery, { scale: 1.08, filter: lift, zIndex: 8, duration: .2, ease: "power2.out" }, 1)
+      .to(battery, { x: 0, y: 0, duration: .6 }, 1.2)
+      .to(battery, { scale: 1, filter: rest, duration: .2 }, 1.8)
+      .to(tag("battery"), { opacity: 1, duration: .1 }, 1.9)
+      .addLabel("s2", 2);
+
+    // 2 to 3: board, front camera and earpiece come out.
+    [board, camera, speaker].forEach(function (el, k) {
+      var t0 = 2 + k * .08;
+      tl.to(el, { scale: 1.1, filter: lift, zIndex: 8, duration: .18, ease: "power2.out" }, t0)
+        .to(el, { x: 0, y: 0, duration: .55 }, t0 + .18)
+        .to(el, { scale: 1, filter: rest, duration: .18 }, t0 + .73);
+    });
+    tl.to([tag("board"), tag("camera")], { opacity: 1, duration: .1, stagger: .03 }, 2.88)
+      .addLabel("s3", 3);
+
+    var pin = document.querySelector("[data-pin]");
+    var st = null;
+
+    function setup() {
+      if (st) { st.kill(); st = null; }
+      if (desktop.matches && !reduce) {
+        st = ST.create({
+          trigger: pin,
+          start: "top 64px",
+          end: "+=2200",
+          pin: true,
+          scrub: 0.7,
+          animation: tl,
+          invalidateOnRefresh: true,
+          onUpdate: function (self) { selectTab(Math.min(3, Math.round(self.progress * 3))); }
+        });
+      } else {
+        tl.progress(0);
+      }
+    }
+    setup();
+    desktop.addEventListener("change", function () { setup(); ST.refresh(); });
+
+    tabs.forEach(function (t, k) {
+      t.addEventListener("click", function () {
+        selectTab(k);
+        if (st) {
+          var y = st.start + (st.end - st.start) * (k / 3) + 2;
+          if (lenis) lenis.scrollTo(y, { duration: 1.2 }); else window.scrollTo({ top: y, behavior: "smooth" });
+        } else if (reduce) {
+          tl.progress(k / 3);
+        } else {
+          gsap.killTweensOf(tl);
+          gsap.to(tl, { time: k, duration: Math.max(.5, Math.abs(tl.time() - k) * .9), ease: "power1.inOut" });
+        }
+      });
+      t.addEventListener("keydown", function (ev) {
+        var d = ev.key === "ArrowDown" || ev.key === "ArrowRight" ? 1 : ev.key === "ArrowUp" || ev.key === "ArrowLeft" ? -1 : 0;
+        if (!d) return;
+        ev.preventDefault();
+        var n = (k + d + tabs.length) % tabs.length;
+        tabs[n].focus();
+        tabs[n].click();
+      });
     });
   });
 })();
