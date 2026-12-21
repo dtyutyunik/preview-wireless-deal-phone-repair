@@ -15,7 +15,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/photos/hero.webp" media="(min-width: 900px)">
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add("js")</script>
 <script type="application/ld+json">
@@ -87,13 +86,18 @@
     </div>
   </div>
 
-  <figure class="hero__photo">
+  <div class="hero__stage" data-phone>
     <picture>
-      <source media="(max-width: 899px)" srcset="assets/photos/hero-m.webp">
-      <img src="assets/photos/hero.webp" width="1600" height="1066" alt="Two cracked phones, a battery, a logic board and repair tools laid out on a blue silicone repair mat." fetchpriority="high">
+      <source media="(max-width: 899px)" srcset="assets/hero-phone-exploded-m.webp">
+      <img class="phone3d__still" src="assets/hero-phone-exploded.webp" width="1600" height="1600" alt="A phone taken apart into its parts: front glass, display, midframe, logic board, camera, battery, speaker, charging port, screws and back glass." fetchpriority="high" data-phone-still>
     </picture>
-    <figcaption class="ph">Placeholder photo</figcaption>
-  </figure>
+    <canvas class="phone3d__canvas" data-phone-canvas aria-hidden="true"></canvas>
+    <ol class="phone3d__labels" data-phone-labels aria-hidden="true"></ol>
+    <div class="phone3d__foot">
+      <p class="phone3d__line" data-phone-line>We fix every part of it.</p>
+      <button class="phone3d__btn" type="button" data-phone-toggle hidden>Take it apart</button>
+    </div>
+  </div>
 </section>
 
 <!-- SIGNATURE: THE REPAIR BENCH -->
@@ -334,5 +338,12 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
 <script src="main.js" defer></script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="hero-phone.js"></script>
 </body>
 </html>

@@ -104,11 +104,6 @@
       });
     }
 
-    /* Hero: one entrance for the photo. */
-    if (!reduce) {
-      gsap.from(".hero__photo img", { scale: 1.08, duration: 1.4, ease: "power3.out" });
-    }
-
     /* The bench. Source photo is 1600 x 1066; parts start inside the phone
        housing and end where they lie in the real teardown photo. */
     var W = function () { return stage.clientWidth / 1600; };
